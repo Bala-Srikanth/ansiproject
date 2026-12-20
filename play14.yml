@@ -1,0 +1,10 @@
+---
+- name: Demonstrate lineinfile module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+    - name: 
+      ansible.builtin.debug:
+        msg: "i am in debug mode"

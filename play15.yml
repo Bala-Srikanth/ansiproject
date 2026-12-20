@@ -1,0 +1,18 @@
+---
+- name: Demonstrate lineinfile module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  vars:
+    class: Ansible
+  tasks:
+    - name: 
+      ansible.builtin.debug:
+        msg: "i am attending {{class}} class"
+        #msg: {{class}} #this wont work.
+        #msg: {{class}} is my favourite class. #this wont work. because vars is not in double quotes.
+        #msg: this is my favourite {{class}} #this will not work because vars is in double quotes.
+        #msg: "this is my favourite {{class}}" #this will work because vars is in double quotes.
+        #msg "this is my favourite {{class}} class" #this will work because vars is in double quotes.
+        #msg:"{{class}} is my favourite class" #this will work

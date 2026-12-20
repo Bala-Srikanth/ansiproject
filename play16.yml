@@ -1,0 +1,14 @@
+---
+- name: Demonstrate lineinfile module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  vars:
+    class: Ansible
+    name: srikanth
+    time: 10:00 AM
+  tasks:
+    - name: 
+      ansible.builtin.debug:
+        msg: "i am attending {{class}} class and my name is {{name}}. class starts at {{time}}"

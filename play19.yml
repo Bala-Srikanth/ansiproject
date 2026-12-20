@@ -1,0 +1,9 @@
+---
+- name: Demostrate variable in ansible playbook
+  hosts: localhost
+  vars_files:
+    - vars/info.yml
+  tasks:
+    - name: print vars
+      debug:
+        msg: "My state is {{state}} and I am from {{city}} .country is {{country}}"

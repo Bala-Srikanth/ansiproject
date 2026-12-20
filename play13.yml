@@ -1,0 +1,16 @@
+---
+- name: Demonstrate lineinfile module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  gather_facts: false
+
+  tasks:
+    - name: PermitRootLogin prohibit-password
+      ansible.builtin.lineinfile:
+        path: /home/ansible/names.txt
+        insertbefore: ^yuvaraj
+        line: "rohith"
+        backup: yes
+   
