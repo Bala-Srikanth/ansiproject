@@ -1,0 +1,31 @@
+---
+- name: create a empty file
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Create a empty file
+      ansible.builtin.file:
+        path: /home/ansible/file1.txt
+        state: touch
+        owner: ansible
+        group: ansible
+        mode: "0644"
+    - name: Create a directory
+      ansible.builtin.file:
+        path: /home/ansible/prac
+        state: directory
+        owner: ansible
+        group: ansible
+        mode: "0755"
+    - name: create a hard link to /etc/passwd
+      ansible.builtin.file:
+        src: /etc/passwd
+        path: /home/ansible/passwd_link
+        state: hard
+    - name: Create soft link to /etc/passwd
+      ansible.builtin.file:
+        src: /home/ansible/prac
+        path: /home/ansible/passwd_softlink
+        state: link 
+...

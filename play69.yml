@@ -1,0 +1,11 @@
+---
+- name: Call the script from shell module
+  hosts: [naveen,santosh]
+  become: true
+  tasks:
+  - name: script Module to execute on a remote server
+    script: /home/ansible/playbook/myscript.sh
+...
+#Please note that the script module copies a local script file from control node
+#to remote host, then executes it (using shell on remote)
+#this is useful when you already have existing scripts to run on target servers(manged nodes)

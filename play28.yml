@@ -1,0 +1,15 @@
+---
+- name: Demonstrate Register variable
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+  - name: Task1
+    command:
+      cmd: /usr/sbin/vgs
+    register: myvar
+  - name: TAsk2
+    debug:
+      msg:
+        - "{{myvar['stdout_lines']}}"
+        #- "{{myvar.stdout_lines}}" 

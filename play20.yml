@@ -1,0 +1,18 @@
+---
+- name: Demonstrate variables in Ansible - Dictionary values
+  hosts: localhost
+  vars:
+    employee:
+      name: srikanth
+      department: cloud
+      location: Bangalore
+      employee_id: 1003
+  tasks:
+    - name: Print variables
+      ansible.builtin.debug:
+        msg:
+          - "name: {{ employee.name }}"
+          - "department: {{ employee.department }}"
+          - "location: {{ employee.location }}"
+          - "employee_id: {{ employee.employee_id }}"
+...

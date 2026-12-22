@@ -1,0 +1,29 @@
+---
+- name:
+  hosts: localhost
+  become: yes
+  gather_facts: no
+  vars:
+    - uname: aiadm
+    - group1: dozers
+    - group2: developers
+  tasks:
+  - name: creating a group
+    ansible.builtin.group:
+      name: {{group1}}
+      state: present
+
+  - name: task-2
+    ansible.builtin.group:
+      name: {{group2}}
+      state: present
+
+  - name: creating a user.
+    ansible.builtin.user:
+      name: {{uname}}
+      password: $6$abcdew$C5XaeTnHKy0LgvzjTtyQaOJQbYmQMrPqSPrFkX7UOARo6LOxASm8x8t5/OLBDu5gVJHpF15GI8GlHBsPjNkH1
+      shell: /bin/bash
+      groups: dozers,developers
+      append: yes
+      state: present
+ 

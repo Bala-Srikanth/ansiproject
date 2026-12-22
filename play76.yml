@@ -1,0 +1,23 @@
+---
+- name: play to copy file local server to remote server(s)
+  hosts: 
+   - 192.168.1.31
+   - 192.168.1.32
+  become: true
+  vars:
+    fname: /etc/hosts
+    dest_dir_name: /opt/servers
+  tasks:
+   - name: Create dir if it does not exists
+     ansible.builtin.file:
+       path: "{{dest_dir_name}}"
+       state: directory
+       owner: root
+       group: root
+       mode: '0755'
+   - name: Task to copy {{fname}} from local server {{ansible_hostname}} {{dest_dir_name}}
+     ansible.builtin.copy:
+       src: "{{fname}}"
+       dest: "{{dest_dir_name}}"
+       remote_src: yes
+       backup: yes

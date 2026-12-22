@@ -1,0 +1,16 @@
+---
+- name: Demonstrate lineinfile module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+    - name: Create a file with some content
+      ansible.builtin.lineinfile:
+        path: /home/ansible/file2.txt
+        line: "This is a sample file created by Ansible playbook by srikanth"
+        create: true
+        owner: root
+        group: root
+        mode: "0644"
+...

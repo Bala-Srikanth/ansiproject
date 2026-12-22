@@ -1,0 +1,29 @@
+---
+- name: Play to create multiple users with loop control
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - vars/details.yml
+    - vars/password.yml
+  tasks:
+    - name: Create active users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        comment: "{{ item.gecos }}"
+        shell: "{{ item.shell | default('/bin/bash') }}"
+        password: "{{ password | password_hash('sha512') }}"
+        state: present
+      loop: "{{ trainee }}"
+      when: item.status | default('active') == 'active'
+
+    - name: Delete inactive users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: absent
+        remove: true
+      loop: "{{ trainee }}"
+      when: item.status | default('') == 'inactive'
+
+...

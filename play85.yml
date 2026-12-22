@@ -1,0 +1,9 @@
+---
+- name: play to demonstrate synchronize
+  hosts: naveen
+  become: true
+  tasks:
+  - name: test if rsync is installed in the control node
+    ansible.builtin.dnf:
+      
+   

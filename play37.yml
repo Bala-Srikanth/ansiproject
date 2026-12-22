@@ -1,0 +1,19 @@
+---
+- name: Demonstrate the ansible_facts
+  hosts: naveen
+  become: true
+  gather_facts: true
+  tasks:
+  - name: display the ansible_facts info
+    ansible.builtin.debug:
+      msg:
+       #- "{{ansible_facts['hostname']}}"
+        -  "{{ansible_facts}}"
+        - "Hostname: {{ansible_facts['hostname']}}"
+        - "Bios_Vendor: {{ansible_facts.bios_vendor}}"
+        - "Date_Time: {{ansible_facts['date_time']}}"
+        - "Date: {{ansible_facts['date_time']['date']}}"
+        - "BoardName: {{ansible_facts['board_name']}}"
+        - "Board_Vendor: {{ansible_facts['board_vendor']}}"
+        - "BOOT_IMAGE: {{ansible_facts['cmdline']['BOOT_IMAGE']}}"
+...

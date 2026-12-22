@@ -1,0 +1,24 @@
+---
+- name:
+  hosts: ['testing', 'environ']
+  gather_facts: false
+
+  tasks:
+  - name: checking string
+    ansible.builtin.debug:
+      msg: "app_name is a string"
+    when: >
+      app_name is defined
+      and app_name is string
+
+  - name: checking not string
+    ansible.builtin.debug:
+      msg: "app_name is not a string"
+    when: >
+      app_name is defined
+      and app_name is not string
+
+  - name: 
+    ansible.builtin.debug:
+      msg: "app name is not defined"
+    when: app_name is not defined

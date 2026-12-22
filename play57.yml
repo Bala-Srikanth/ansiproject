@@ -1,0 +1,16 @@
+--- 
+- name: Play to demonstrate loop control structure in ansible
+  hosts: localhost
+  vars:
+   pkgs:
+    - httpd
+    - vim
+    - nfs-utils
+  tasks:
+  - name: Demonstrate loop
+    debug:
+      msg: "{{item}}"
+      loop: "{{pkgs}}"
+#pkgs is a list variable
+#loop keyword iterates through the list
+#item represents the current element

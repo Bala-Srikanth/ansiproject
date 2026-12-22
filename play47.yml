@@ -1,0 +1,14 @@
+---
+- name:
+  hosts: all
+  gather_facts: false
+
+  tasks:
+  - name: 
+    ansible.builtin.debug:
+      msg: "Iam from testing or production"
+    when: >
+     'testing' in group_names
+     or 'environ' in group_names
+...
+# group_names is an ansible magic variable containing the inventory groups to which the current host belongs.

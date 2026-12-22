@@ -1,0 +1,13 @@
+--- 
+- name: Demonstrate lineinfile moudle
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+    - name: task to edit /etc/selinux/config file to disable selinyux
+      ansible.builtin.lineinfile:
+      path: /etc/selinux/config
+      regexp: '^SELINUX='
+      line: 'SELINUX=disabled'
+      #the above will search for all pattern SELINUX= as it is a regex and replace it with SELINUX=disabled

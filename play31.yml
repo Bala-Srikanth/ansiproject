@@ -1,0 +1,22 @@
+---
+- name: Demonstarte include_vars module
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+  - name: Load variables
+    ansible.builtin.include_vars:
+      file: vars/variables.yml
+    
+  - name: Display namae
+    ansible.builtin.debug:
+      msg: "username: {{username}}"
+
+  - name: Display namae
+    ansible.builtin.debug:
+      msg: "departmentname: {{dep}}"
+
+  - name: Display name
+    ansible.builtin.debug:
+      msg: "envname: {{env}}"   
+... 

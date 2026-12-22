@@ -1,0 +1,82 @@
+---
+- name: install nfs server side
+  hosts: localhost
+  gather_facts: false
+  become: true
+  vars_files: vars/nfs_vars.yml
+  vars:
+   pack: nfs-utils
+   service1: nfs
+   service2: mountd
+   service3: rpc-bind
+  tasks:
+  - name: install nfs 
+    ansible.builtin.dnf:
+      name: "{{pack}}"
+      state: latest
+
+  - name: creating exported directory
+    ansible.builtin.file:
+      name: "{{exported_dir}}"
+      state: directory
+      mode: "0777"
+  - name: give entry in /etc/exports
+    ansible.builtin.lineinfile:
+      path: /etc/exports
+      line: "{{exported_dir}} {{nfs_cilent}}(rw,sync)"
+      create: true
+
+  - name: start nfs_server
+    ansible.builtin.systemd_service:
+      name: nfs-server
+      state: started
+      enabled: true
+
+  - name: exporting the directory
+    ansible.builtin.command:
+     cmd: exportfs -var
+
+  - name: add service to firewall
+    ansible.posix.firewalld:
+     service: "{{service1}}"
+     immediate: true
+     permanent: true
+     state: enabled
+
+  - name: add service to firewall
+    ansible.posix.firewalld:
+     service: "{{service2}}"
+     immediate: true
+     permanent: true
+     state: enabled
+
+  - name: add service to firewall
+    ansible.posix.firewalld:
+     service: "{{service3}}"
+     immediate: true
+     permanent: true
+     state: enabled
+
+- name: client side
+  hosts: 192.168.1.32
+  become: true
+  vars_files: vars/nfs_vars.yml
+  vars:
+   pack: nfs-utils
+  tasks:
+  - name: install nfs 
+    ansible.builtin.dnf:
+      name: "{{pack}}"
+      state: latest
+  - name: create a directory
+    ansible.builtin.file:
+      name: "{{mount_point}}" 
+      state: directory
+      mode: "0777"
+  - name: mount 
+    ansible.builtin.mount:
+     src: "{{nfs_server}}:{{exported_dir}}" 
+     path: "{{mount_point}}"
+     state: mounted
+     fstype: nfs
+     opts: defaults,_netdev

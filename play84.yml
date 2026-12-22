@@ -1,0 +1,21 @@
+---
+- name: Play to demonstrate synchronize
+  hosts: naveen
+  become: true
+  tasks:
+   - name: Install rsync if its not there
+     ansible.builtin.dnf:
+       name: rsync
+       state: present
+   - name: creating a directory
+     ansible.builtin.file:
+       name: /sync
+       state: directory
+       owner: root
+       group: root
+       mode: '0755'
+   - name: Demonstration synchronize module
+     synchronize:
+       src: /home/ansible/playbooks/
+       dest: /sync/
+... 

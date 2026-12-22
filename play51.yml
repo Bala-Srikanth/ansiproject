@@ -1,0 +1,14 @@
+---
+- name: demo with concentation operator
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+   app_name: payment
+   environ: production
+  
+  tasks:
+  - name: combine
+    ansible.builtin.debug:
+       msg: "{{app_name~ '-' ~ environ}}"
+...

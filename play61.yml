@@ -1,0 +1,29 @@
+---
+- name: play to create multiple users with loop control
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  gather_facts: false
+  vars_files:
+   vars/details1.yml
+  tasks:
+  - name: create users with loop structure
+    ansible.builtin.user:
+     name: "{{username.name}}"
+     comment: "{{username.shell|default('/bin/bash')}}"
+     shell: "{{username.shell|default('/bin/bash')}}"
+     password: "{{ pass | password_hash('sha512') }}"
+     state: present
+    loop: "{{trainee}}"
+    #pause: 2 #pause for 2 seconds for each iteration
+    loop_control:
+      loop_var: username
+...
+#loop_control allow to customize loop behavior
+#By default, Ansible uses 'item'. yoou can change this using loop_var
+#In above play, username replaces the default 'item' variable
+#other userful options
+# loop_var: changes the loop variable name
+#Index_var: stores the itreation index
+#label: customize displayed iteration labels
+#pause: pause between iterations

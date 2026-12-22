@@ -1,0 +1,10 @@
+---
+- name: Play to reboot remote server
+  hosts: santosh
+  become: true
+  remote_user: ansible
+  tasks:
+   - name: Reboot remote server
+     ansible.builtin.reboot:
+       connect_timeout: 60
+       msg: "control node is attempting to reboot your server... will be rebooted"

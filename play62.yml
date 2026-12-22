@@ -1,0 +1,17 @@
+---
+- name: Display users with index
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+  - name: print users along with indexes
+    ansible.builtin.debug:
+      msg: "Index {{ index }}: {{ item }}"
+    loop:
+      - naveen
+      - santosh
+      - abhishek
+    loop_control:
+      index_var: index
+...
+#Note that index start at Zero

@@ -1,0 +1,129 @@
+---
+- name: question 3
+  hosts: localhost
+  become: true
+  gather_facts: false
+  vars_files:
+    - vars/smbpasswd.yml
+  tasks:
+  - name: Installing samba service.
+    ansible.builtin.dnf:
+     name: samba*
+     state: latest
+
+  - name: starting samba service
+    ansible.builtin.systemd_service:
+      name: smb
+      state: started
+      enabled: true
+  
+  - name: create a group
+    ansible.builtin.group:
+      name: dba
+      state: present
+
+  - name: create a smb user
+    ansible.builtin.user:
+      name: dbadm
+      password: "{{ smbp | password_hash('sha512') }}"
+      groups: dba
+      append: yes
+      state: present
+
+  - name: set the smb-passswd
+    ansible.builtin.command:
+      cmd: "smbpasswd -a dbadm"
+      stdin: "{{smbp}}\n{{smbp}}"
+
+  - name: Enabling samba cerdintals
+    ansible.builtin.command:
+      cmd: smbpasswd -e dbadm
+
+  - name: creating directory
+    ansible.builtin.file:
+      name: /share
+      state: directory
+      owner: dbadm
+      group: dbadm
+      mode: "0770"
+      
+  - name: configure the /etc/samba/smb.conf
+    ansible.builtin.lineinfile:
+      path: /etc/samba/smb.conf
+      line: |
+       [share]
+              path = /share
+              browseable = yes
+              writeable = yes
+              valid users = dbadm
+      backup: yes
+
+  - name: restarting smb services
+    ansible.builtin.systemd_service:
+     name: smb
+     state: restarted
+     daemon_reload: yes
+ 
+  - name: adding samba service in firewall
+    ansible.posix.firewalld:
+      service: samba
+      immediate: true
+      permanent: true
+      state:  enabled
+
+
+- name: installing samba client
+  hosts: 192.168.1.32
+  become: true
+  gather_facts: false
+  vars_files: vars/smbpasswd.yml
+  tasks: 
+  - name: installing samba 
+    ansible.builtin.dnf:
+     name: 
+      - samba-client
+      - cifs-utils
+     state: latest
+
+  - name: starting samba service
+    ansible.builtin.systemd_service:
+      name: smb
+      state: restarted
+      enabled: true
+
+  - name: creating directory
+    ansible.builtin.file:
+      name: /samba_share
+      state: directory
+      owner: dbadm
+      group: dbadm
+      mode: "770"
+  
+  - name: mount
+    ansible.posix.mount:
+     path: /samba_share
+     src: "//192.168.1.33/share"
+     fstype: cifs
+     opts: "defaults,_netdev,username=dbadm,password={{smbp}},uid=1519,gid=1522,file_mode=0660,dir_mode=0770"
+     state: mounted
+
+
+- name: create a file
+  hosts: 192.168.1.32
+  become: true
+  gather_facts: false
+
+  tasks:
+  - name: create a directory inside samba share
+    ansible.builtin.file:
+      path: /samba_share/ssb
+      state: directory
+      mode: '0770'
+
+  - name: create a file inside samba share
+    ansible.builtin.file:
+      path: /samba_share/ssb/file
+      state: touch
+      mode: '0644'
+...
+      

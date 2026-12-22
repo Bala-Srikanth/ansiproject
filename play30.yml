@@ -1,0 +1,14 @@
+---
+- name: Demonstrate Register variable
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+  - name: Task1
+    command:
+      cmd: /usr/sbin/vgs
+    register: myvar
+  - name: Task2
+    debug:
+      var: myvar.stdout_lines
+      #var: myvar

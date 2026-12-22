@@ -1,0 +1,20 @@
+---
+- name: play to open port in the firewall
+  hosts: all
+  become: true
+  remote_user: ansible
+  gather_facts: false
+  #vars:
+   # http_port: 8082
+  #vars_files:
+   #- vars/fw.yml]
+  tasks:
+    - name: task to add {{http_port}} to the firewall
+      #vars:
+       #http_port: 9090
+      ansible.builtin.firewalld:
+        port: "{{http_port}}/tcp"
+        permanent: true
+        state: enabled
+        immediate: true 
+...
