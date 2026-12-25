@@ -3,12 +3,11 @@
   hosts: localhost
   become: true
   gather_facts: false
-  become_user: root
 
   tasks:
     - name: Create User
       ansible.builtin.user:
-        name: devops
+        name: devops_esc
         password: $6$abcdew$C5XaeTnHKy0LgvzjTtyQaOJQbYmQMrPqSPrFkX7UOARo6LOxASm8x8t5/OLBDu5gVJHpF15GI8GlHBsPjNkH1/
         comment: "This is service account for devops"
         state: present
