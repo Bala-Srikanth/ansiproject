@@ -1,0 +1,7 @@
+---
+- name: install nginx
+  hosts: santosh
+  become: true
+ 
+  roles:
+   - nginx
