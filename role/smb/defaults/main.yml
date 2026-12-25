@@ -1,0 +1,5 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for role/smb
+smb_packages: samba
+smb_service: smb

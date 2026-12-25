@@ -1,0 +1,12 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for role/smb
+- name: Installing SMB
+  ansible.builtin.dnf:
+    name: "{{ smb_packages }}"
+    state: latest
+- name: Start and enable SMB service
+  ansible.builtin.systemd_service:
+    name: "{{ smb_service }}"
+    state: started
+    enabled: true
