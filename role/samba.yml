@@ -1,6 +1,6 @@
 ---
 - name: Install and configure SMB server
-  hosts: santosh
+  hosts: all
   become: true
 
   roles:
