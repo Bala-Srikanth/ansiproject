@@ -1,7 +1,7 @@
 ---
 - name: user management using roles and vault
-  hosts: localhost
-  become: true
+  hosts: all
+  #become: true
 
   roles:
   - usr_mgn
