@@ -6,6 +6,6 @@
   tasks:
   - name: creat index page
     ansible.builtin.copy:
-     content: "Welcome to AWX Workflow"
+     src: index.html
      dest: /usr/share/nginx/html/index.html
      mode: '0644'
