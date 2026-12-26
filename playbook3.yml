@@ -1,6 +1,6 @@
 ---
 - name: start nginx
-  hosts: naveen
+  hosts: all
   become: true 
   
   tasks:

@@ -1,6 +1,6 @@
 ---
 - name: Verify NGINX
-  hosts: naveen
+  hosts: all 
   become: true
 
   tasks:

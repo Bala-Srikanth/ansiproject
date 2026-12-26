@@ -1,6 +1,6 @@
 ---
 - name: configuring nginx
-  hosts: naveen
+  hosts: all
   become: true
 
   tasks:
