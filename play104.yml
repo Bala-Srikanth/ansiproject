@@ -1,0 +1,17 @@
+---
+- name: play1
+  hosts: naveen
+  become: true
+  remote_user: ansible
+  tasks:
+  - name: Task to install samba
+    ansible.builtin.dnf:
+      name: samba
+      state: latest
+#End of the play
+#Second play starts below
+  - name: play2
+    hosts: naveen
+    become: yes
+    
+    

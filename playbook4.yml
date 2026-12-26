@@ -1,0 +1,15 @@
+---
+- name: Verify NGINX
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Check nginx status
+      ansible.builtin.command:
+        cmd: systemctl is-active nginx
+      register: nginx_status
+      changed_when: false
+
+    - name: Display nginx status
+      ansible.builtin.debug:
+        var: nginx_status.stdout

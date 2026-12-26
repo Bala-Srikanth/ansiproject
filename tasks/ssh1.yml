@@ -1,0 +1,15 @@
+---
+- name: configure ssh authorized key
+  ansible.posix.authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ item.ssh_keys | join('\n') }}
+    state: present
+    exclusive: true
+    manage_dir: true
+  loop: "{{ rhel_users 
+            | selectattr('state', 'equalto', 'present')
+            | selectattr ('ssh_keys', 'defined') 
+            | rejectattr('ssh_kaeys' 'equalto', '[]') 
+            | list }}"
+  loop_control: 
+    label: "{{item.name}}"

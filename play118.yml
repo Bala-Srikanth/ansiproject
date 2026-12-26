@@ -1,0 +1,18 @@
+---
+- name: Demonstrate pause module.
+#If you simply want to pause execution, Ansible also provides the pause module
+#uses pause module instead of wait_for
+#key differences are:
+#wait for - wait a timeout. port, file, or other supported cindition
+#pause - pause execution for a specified duration or user input
+#wait_for_connection - wait until Ansible can establish a wroking connection to the managed hosts: 
+  hosts: localhost
+
+  tasks:
+  - name: Pause for 20 seconds
+    ansible.builtin.pause:
+      seconds: 20
+
+  - name: continue execution
+    ansible.builtin.debug:
+      msg: "execution resume"

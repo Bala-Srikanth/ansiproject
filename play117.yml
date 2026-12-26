@@ -1,0 +1,17 @@
+---
+- name: wait for ssh service
+  hosts: localhost
+  become: true
+
+  tasks:
+  - name: Wait untill SSH become available
+    ansible.builtin.wait_for:
+      host: 192.168.1.33 #server IP Address
+      port: 22  #port to monitor
+      delay: 10  #wait 10 seconds before checking
+      timeout: 300 #MAximum wait for 300 seconds
+      state: started # waiting until port become available
+  - name: SSH is available 
+    ansible.builtin.debug:
+      msg: "SSH port 22 is now accessible"
+...

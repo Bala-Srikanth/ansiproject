@@ -1,0 +1,11 @@
+---
+- name: Install nginx
+  hosts: naveen
+  become: true
+  
+  tasks:
+  - name: install nginx
+    ansible.builtin.dnf:
+      name: nginx
+      state: latest
+...

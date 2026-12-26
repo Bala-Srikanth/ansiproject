@@ -1,0 +1,30 @@
+---
+- name: Demo play
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+  - name: Task message
+    ansible.builtin.debug:
+      msg: "Task message"
+  post_tasks:
+  - name: Post task message
+    ansible.builtin.debug:
+      msg: "post-task message"
+  pre_tasks:
+  - name: Pre-Task messages
+    ansible.builtin.debug:
+      msg: "pretask message"
+
+#Execution Order:
+#1. pre_tasks execute first
+#2.tasks execute next
+#3.post_tasks execute last
+#commonly used for validating prerequisties using assert, checking operation system and hardware requirements
+#verify requried variables, preparing servers before deployment, preforming pre-deployment checks etc.,
+#Actual execution sequences:
+#Order1: 1: variables loading and fact gathering -prepare execution context
+#order2: Pre-task -Execute prerequistis checks
+#order3: roles - Excute prerequisties checks
+#order4: tasks - Execute main tasks
+#order5: post_tasks - Execute post-deployment activities.

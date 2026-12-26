@@ -1,0 +1,47 @@
+---
+rhel_groups:
+  - name: cloudadmins
+    gid: 3001
+  - name: appteam
+    gid: 3002
+  - name: backupteam
+    gid: 3003
+
+rhel_users:
+  - name: cloudadmin
+    uid: 4001
+    primary_group: cloudadmins
+    groups:
+      -wheel
+    shell: /bin/bash
+    home: /home/cloudadmin
+    create_home: yes
+    state: present
+    password_lock: true
+    ssh_keys:
+     - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPjgI0DJRZma2a21/ZJgvfJBHvDgUeomxQPTAGqBQ5QR srikanth@Srikanth"
+
+rhel_users:
+  - name: appuser
+    uid: 4002
+    primary_group: appteam
+    groups: []
+    shell: /bin/bash
+    home: /home/appuser
+    create_home: yes
+    state: present
+    password_lock: true
+    ssh_keys:
+     - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPjgI0DJRZma2a21/ZJgvfJBHvDgUeomxQPTAGqBQ5QR srikanth@Srikanth"
+
+rhel_users:
+  - name: svc_backup
+    uid: 4002
+    primary_group: backupteam
+    groups: []
+    shell: /bin/bash
+    home: /var/lib/svc_backup
+    create_home: yes
+    state: present
+    password_lock: true
+    ssh_keys: []

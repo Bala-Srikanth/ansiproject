@@ -1,0 +1,17 @@
+#demonstrate pip module
+---
+- name: Demonstrate pip module 
+  hosts: localhost
+  become: true
+  
+  tasks:
+  - name: Install pip packages if its not installed
+    ansible.builtin.dnf:
+     name: python3-pip
+     state: present
+
+  - name: Install requried python packages
+    ansible.builtin.pip:
+      name: requests #install 'requests' python package
+      state: present
+...

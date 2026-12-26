@@ -1,0 +1,23 @@
+---
+- name: check httpd
+  hosts: localhost
+  become: true
+  tasks:
+  - name: checking http is active are not
+    ansible.builtin.command:
+      cmd: systemctl is-active httpd
+    register: out
+    changed_when: false
+    failed_when: false
+      
+#  - name: task-2
+#    ansible.builtin.debug:
+#      var: out
+
+  - name: checking httpd is active are not
+    ansible.builtin.assert:
+      that:
+        - out.rc == 0
+        - out.stdout == 'active'
+      success_msg: httpd is running
+      fail_msg: httpd is not running

@@ -1,0 +1,11 @@
+---
+- name: play to fail the task
+  hosts: localhost
+  tasks:
+  - name:
+    ansible.builtin.fail:
+      msg: "i failed"
+#    ignore_errors: true
+  - name: 
+    ansible.builtin.debug:
+      msg: "Hi there"

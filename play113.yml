@@ -1,0 +1,15 @@
+---
+- name: Demonstrate authorizes_kry module
+  hosts: localhost
+  become: true
+  
+
+  vars_files:
+    - vars/users.yml
+
+  tasks:
+  - name: task to create user
+    ansible.builtin.user:
+      name: "{{item}}"
+    loop: "{uconfig}"
+

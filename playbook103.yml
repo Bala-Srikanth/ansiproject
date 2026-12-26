@@ -1,0 +1,30 @@
+---
+- name: Creating users with supplementary groups
+  hosts: localhost
+  become: true
+
+  vars_files:
+    - vars/myorg_users.yml
+    - vars/password.yml
+
+  tasks:
+
+  - name: Creating dev group
+    ansible.builtin.group:
+      name: dev
+      state: present
+
+  - name: Creating devops group
+    ansible.builtin.group:
+      name: devops
+      state: present
+
+  - name: Creating users with supplementary groups
+    ansible.builtin.user:
+      name: "{{ item.name }}"
+      password: "{{ password | password_hash('sha512') }}"
+      groups: "{{ 'dev' if item.job == 'developer' else 'devops' }}"
+      append: true
+      state: present
+      update_password: on_create
+    loop: "{{ users }}"

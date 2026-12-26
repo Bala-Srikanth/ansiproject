@@ -1,0 +1,22 @@
+---
+- name: check the system
+  hosts: localhost
+  gather_facts: true
+  become: true
+
+  tasks:
+  - name: validating the requirements
+    ansible.builtin.assert:
+      that:
+        - ansible_facts['os_family'] == "RedHat"
+        - ansible_facts['distribution_major_version'] | int >= 9
+        - ansible_facts['architecture'] == "x86_64"
+        - ansible_facts['memtotal_mb'] | int >= 2048
+        - ansible_facts['processor_count'] | int == 2
+      success_msg: "Validation successful. System meets the requirements."
+      fail_msg: "Validation failed. System does not match the requirements."
+
+  - name: installing httpd
+    ansible.builtin.dnf:
+      name: httpd
+      state: latest
