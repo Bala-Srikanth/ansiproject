@@ -7,5 +7,5 @@
   - name: creat index page
     ansible.builtin.copy:
      src: index.html
-     dest: /usr/share/nginx/html/index.html
+     dest: /usr/share/nginx/html/
      mode: '0644'
